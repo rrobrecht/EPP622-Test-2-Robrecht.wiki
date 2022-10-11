@@ -194,6 +194,36 @@ To execute it, I used the command:
 bash bwa.sh
 ```
 
-Now, I have to 
+Next, I used `flagtools` to view the stats of these files. To do this, I first made a file `stats.sh` to write the command in:
+
+```
+nano stats.sh
+```
+
+The file contained:
+
+```
+for file in *.bam
+do
+    basename=$(echo "$file" | sed 's/_sorted.bam//')
+    echo $file
+    echo $basename
+
+samtools flagstat $file > ${basename}_sorted.stats
+
+done
+```
+
+To run this command, I used 
+
+```
+bash stats.sh
+```
+
+The resulting stats can be seen in the accompanying word document.
+
+## Part 4: Identifying Variants with GATK
+
+
 
  
